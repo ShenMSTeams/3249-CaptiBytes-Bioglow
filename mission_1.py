@@ -9,16 +9,25 @@ def MissionOne(robot:DriveBase, left_attachment_motor, right_attachment_motor, e
     #blue base
     robot.straight(675)
     robot.turn(60)
+    robot.straight(10)
     left_attachment_motor.run_time(1000,700)
     left_attachment_motor.run_time(-1000,700)
     robot.straight(-50)
     robot.turn(-66)
-    
+    robot.straight(23)
     left_attachment_motor.run_time(50,100)
     left_attachment_motor.run_time(500,500)
-    robot.straight(-90)
-    robot.straight(90)
-    left_attachment_motor.run(-1000,500)
+    robot.straight(-155)
+    left_attachment_motor.run_time(-1000,1500)
+    robot.straight(80)
+    robot.turn(-50)
+    robot.straight(-55)
+    left_attachment_motor.run_time(1000,1500)
+    robot.straight(285)
+    robot.turn(85)
+    robot.settings(straight_speed=23)
+    robot.straight(95)
+    left_attachment_motor.run_time(1000,1500)
     
     
     
@@ -35,10 +44,10 @@ def MissionOne(robot:DriveBase, left_attachment_motor, right_attachment_motor, e
     
     
     
-    #robot.turn(-23)
-    #robot.straight(50)
-    #left_attachment_motor.run_time(-1000,500)
-    #robot.straight(-91)
+    #obot.turn(-23)
+    #obot.straight(50)
+    #eft_attachment_motor.run_time(-1000,500)
+    #obot.straight(-91)
     #robot.turn(-12)
     #motor_speed=(90)
     #left_attachment_motor.run_time(125,500)
