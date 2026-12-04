@@ -27,3 +27,4 @@ def MissionSix(robot:DriveBase, left_attachment_motor, right_attachment_motor, e
     robot.straight(400)
     robot.turn(45)
     robot.straight(200)
+

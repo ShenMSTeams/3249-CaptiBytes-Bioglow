@@ -6,3 +6,6 @@ def MissionZero(robot:DriveBase, left_attachment_motor, right_attachment_motor, 
     #flip the rock
     robot.straight(430)
     robot.straight(-430)
+    
+  
+    

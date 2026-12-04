@@ -5,32 +5,43 @@ from distance_sensor import AndySensor
 
 def MissionFive(robot:DriveBase, left_attachment_motor, right_attachment_motor, eyes: AndySensor):
     print("Mission Five")
-   
-     #reaching roots
-    robot.turn(10)
-    robot.straight(600)
-    robot.turn(-15)
-    robot.straight(220)
-    robot.turn(15)
-   
-    left_attachment_motor.run_time(200, 400,wait=False)
-    right_attachment_motor.run_time(200, 400)
-    #robot.straight(40)
-    #left_attachment_motor.run_time(-200, 1500,wait=False)
-    #right_attachment_motor.run_time(-200, 1500)
-    #robot.turn(5)
-    #robot.straight(50)
-    left_attachment_motor.run_time(200, 900,wait=False)
-    right_attachment_motor.run_time(200, 900)
-    #robot.straight(30)
-    robot.straight(-20)
-    left_attachment_motor.run_time(200, 250,wait=False)
-    right_attachment_motor.run_time(200, 250)
-   
-    #motor_acceleration=(100000000)
-    #left_attachment_motor.run_time(-500, 1000)
-    #left_attachment_motor.run_time(500, 1000)
-    #robot.turn(9)
-    #robot.straight(-700)
-    #robot.turn(50)
+    robot.reset()
+    #reaching roots
+    robot.straight(850)
+    robot.turn(12)
+    left_attachment_motor.run_time(1000,1500)
+    robot.straight(10)
+    robot.turn(-12)
+    robot.straight(-850)
+    
 
+
+
+    left_attachment_motor.control.limits(speed=1000, acceleration=1000 )
+    left_attachment_motor.run_time(1000,1500)
+    #left_attachment_motor.run_target(-7000,0)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    #robot.straight(-50)
+    #robot.turn(-66)
+    #robot.straight(23)
+    #left_attachment_motor.run_time(50,100)
+    #left_attachment_motor.run_time(500,500)
+    #robot.straight(-155)
+    #left_attachment_motor.run_time(-1000,1500)
+    #robot.straight(80)
+    #robot.turn(-50)
+    #robot.straight(-55)
+    #left_attachment_motor.run_time(1000,1500)
+    #robot.straight(285)
+    #robot.turn(85)
+    #robot.settings(straight_speed=23)
+    #robot.straight(95)
+    #left_attachment_motor.run_time(1000,1500)
