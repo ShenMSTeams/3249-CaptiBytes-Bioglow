@@ -4,15 +4,26 @@ from distance_sensor import AndySensor
 
 def MissionFour(robot:DriveBase, left_attachment_motor, right_attachment_motor, eyes: AndySensor):
     print("Mission Four")
-   #Feona@!!!!!!!!!
-    robot.straight(385)
-    left_attachment_motor.run_time(-1000,500)
-    left_attachment_motor.run_time(1000,1500)
-    robot.straight(-50)
-    left_attachment_motor.run_time(-1000,500)
-    left_attachment_motor.run_time(1000,1500)
-    robot.straight(150)
+   #Feona keystone speicie!!!!!!!!!
+    # Drive forward
+    robot.straight(380)
+
+    # Run both motors simultaneously
+    left_attachment_motor.run_time(-100, 1000, wait=False)
+    right_attachment_motor.run_time(100, 1000)
+    wait(400)
+
+
+    # Run both motors simultaneously in opposite direction
+    left_attachment_motor.run_time(600, 800, wait=False)
+    right_attachment_motor.run_time(-600, 800)
+
+
+    # Drive backward
     robot.straight(-400)
+    
+
+
     
     
     
