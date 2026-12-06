@@ -5,6 +5,7 @@ from distance_sensor import AndySensor
 def MissionThree(robot:DriveBase, left_attachment_motor, right_attachment_motor, eyes: AndySensor):
     print("Mission Three")
     #exploding seeds/
+    robot.reset
 
     robot.straight(390)
     left_attachment_motor.run_time(850,1000) 
