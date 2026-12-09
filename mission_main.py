@@ -9,6 +9,7 @@ from mission_2 import MissionTwo
 from mission_3 import MissionThree
 from mission_4 import MissionFour
 from mission_5 import MissionFive
+from mission_6 import MissionSix
 #from mission_ten import MissionTen
 from distance_sensor import AndySensor
 
@@ -40,6 +41,10 @@ class MyMissions():
     @Mission(5)
     def go_mission_five(*robot):
         MissionFive(*robot)
+
+    @Mission(6)
+    def go_mission_six(*robot):
+        MissionSix(*robot)
 
     #@Mission(9)
     #def go_mission_nine(*robot):
