@@ -2,11 +2,38 @@ from pybricks.tools import wait
 from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
 from distance_sensor import AndySensor
 
-#window to the past/no attachment
 def MissionFour(robot:DriveBase, left_attachment_motor, right_attachment_motor, eyes: AndySensor):
-   print("Mission Four")
-  #window to the past mission launch number two
-   robot.straight(100)
-   robot.turn(45)
-   robot.straight(500)
-   robot.straight(-500)		#-The code for this is good
+    print("Mission Four")
+   #Feona keystone speicie!!!!!!!!!
+    # Drive forward
+    robot.straight(380)
+
+    # Run both motors simultaneously
+    left_attachment_motor.run_time(-100, 1000, wait=False)
+    right_attachment_motor.run_time(100, 1000)
+    wait(400)
+
+
+    # Run both motors simultaneously in opposite direction
+    left_attachment_motor.run_time(600, 800, wait=False)
+    right_attachment_motor.run_time(-600, 800)
+
+
+    # Drive backward
+    robot.straight(-400)
+    
+
+
+    
+    
+    
+
+
+
+
+
+  
+   
+
+
+   
