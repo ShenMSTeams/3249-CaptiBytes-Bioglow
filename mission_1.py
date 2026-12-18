@@ -4,8 +4,11 @@ from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait, StopWatch
 from distance_sensor import AndySensor
-def MissionOne(robot:DriveBase, left_attachment_motor, right_attachment_motor, eyes: AndySensor ):
+
+def MissionOne(robot:DriveBase, left_attachment_motor, right_attachment_motor, eyes: AndySensor, color_sensor: ColorSensor):
     print("Mission One")
+    robot.reset()
+
     #Elder tree, humugus fungus, leafcutter frenze, window to the past.
     robot.straight(675)
     robot.turn(60)

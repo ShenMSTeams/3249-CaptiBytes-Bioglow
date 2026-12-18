@@ -11,6 +11,7 @@ from mission_4 import MissionFour
 from mission_5 import MissionFive
 #from mission_ten import MissionTen
 from distance_sensor import AndySensor
+from Light_sensor import Color
 
 class MyMissions():
     @Mission(0)
@@ -66,10 +67,15 @@ robot.use_gyro(True)
 left_attachment_motor = Motor(Port.D, Direction.CLOCKWISE,  [12, 20])
 right_attachment_motor = Motor(Port.B, Direction.CLOCKWISE,  [12, 20])
 eyes = AndySensor(Port.C)
+color_sensor = ColorSensor(Port.F)
+
+my_colors = (Color.GREEN, Color.MAGENTA, Color.BROWN, Color.RED, Color.NONE)
+color_sensor.detectable_colors(my_colors)
 
 MissionControl(MyMissions).use_robot(
     robot,
     left_attachment_motor,
     right_attachment_motor,
-    eyes
-).run_all()
+    eyes,
+    color_sensor
+).run_keycard()

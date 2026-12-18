@@ -1,9 +1,12 @@
 from pybricks.tools import wait
 from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
 from distance_sensor import AndySensor
+from pybricks.pupdevices import ColorSensor
 
-def MissionFour(robot:DriveBase, left_attachment_motor, right_attachment_motor, eyes: AndySensor):
+def MissionFour(robot:DriveBase, left_attachment_motor, right_attachment_motor, eyes: AndySensor, color_sensor:ColorSensor):
     print("Mission Four")
+    robot.reset()
+
    #Feona keystone speicie!!!!!!!!!
     # Drive forward
     robot.straight(380)

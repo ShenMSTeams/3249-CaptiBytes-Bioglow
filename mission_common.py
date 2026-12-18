@@ -1,4 +1,5 @@
-from pybricks.tools import hub_menu
+from pybricks.tools import hub_menu, wait
+from Light_sensor import Color
 
 class Mission:
     __base = 1
@@ -14,14 +15,14 @@ class Mission:
         self.__method = method
         return self
 
-    def run(self, robot, left_attachment_motor, right_attachment_motor, eyes) -> None:
-        self.__method(robot, left_attachment_motor, right_attachment_motor, eyes)
+    def run(self, robot, left_attachment_motor, right_attachment_motor, eyes, color_sensor) -> None:
+        self.__method(robot, left_attachment_motor, right_attachment_motor, eyes, color_sensor)
 
     def __lt__(self, other: Mission) -> bool:
         return self.number < other.number
 
-    def method(self, robot, left_attachment_motor, right_attachment_motor, eyes):
-        return lambda: self.run(robot, left_attachment_motor, right_attachment_motor, eyes)
+    def method(self, robot, left_attachment_motor, right_attachment_motor, eyes, color_sensor):
+        return lambda: self.run(robot, left_attachment_motor, right_attachment_motor, eyes, color_sensor)
 
 class MissionControl():
     def __init__(self, missions) -> None:
@@ -29,17 +30,19 @@ class MissionControl():
         self.left_attachment_motor = ()
         self.right_attachment_motor = ()
         self.eyes = ()
+        self.color_sensor = ()
         # Get all Mission objects defined in the missions class
         methods = (getattr(missions, method) for method in dir(missions))
         self.missions = [method for method in methods if type(method) is Mission]
         # Sort missions by their assigned number
         self.missions.sort()
 
-    def use_robot(self, robot, left_attachment_motor, right_attachment_motor, eyes):
+    def use_robot(self, robot, left_attachment_motor, right_attachment_motor, eyes, color_sensor):
         self.robot = robot
         self.left_attachment_motor = left_attachment_motor
         self.right_attachment_motor = right_attachment_motor
         self.eyes = eyes
+        self.color_sensor = color_sensor
         return self
 
     def run(self) -> None:
@@ -59,7 +62,7 @@ class MissionControl():
                 break
         
         # Run the selected mission
-        mission_to_run.run(self.robot, self.left_attachment_motor, self.right_attachment_motor, self.eyes)
+        mission_to_run.run(self.robot, self.left_attachment_motor, self.right_attachment_motor, self.eyes, self.color_sensor)
         
         # FIX: Rotate the list based on the CHOSEN mission index.
         # This moves the mission we just finished (and everything before it) 
@@ -70,3 +73,34 @@ class MissionControl():
         # Loop forever so the menu reappears after every mission
         while True:
             self.run()
+
+    def run_keycard(self):
+        while True:
+            self.robot.reset()
+            color = self.color_sensor.color()
+            print(self.color_sensor.hsv())
+            if color == Color.GREEN:
+                print("Green key card detected - Mission 0")
+                self.missions[0].run(self.robot, self.left_attachment_motor, self.right_attachment_motor, self.eyes, self.color_sensor)
+           
+            elif color == Color.BLUE:
+                print("Blue key card detected - Mission 1")
+                self.missions[1].run(self.robot, self.left_attachment_motor, self.right_attachment_motor, self.eyes, self.color_sensor)
+           
+            elif color == Color.LIGHT_BLUE:
+                print("Light Blue key card detected - Mission 2")
+                self.missions[2].run(self.robot, self.left_attachment_motor, self.right_attachment_motor, self.eyes, self.color_sensor)
+           
+            elif color == Color.GRAY:
+                print("Gray key card detected - Mission 2")
+                self.missions[3].run(self.robot, self.left_attachment_motor, self.right_attachment_motor, self.eyes, self.color_sensor)
+           
+            elif color == Color.MAGENTA:
+                print("Magenta key card detected - Mission 2")
+                self.missions[4].run(self.robot, self.left_attachment_motor, self.right_attachment_motor, self.eyes, self.color_sensor)
+
+            elif color == Color.BLACK:
+                print("Black key card detected - Mission 2")
+                self.missions[5].run(self.robot, self.left_attachment_motor, self.right_attachment_motor, self.eyes, self.color_sensor)
+            self.robot.reset()
+            wait(100)
