@@ -69,7 +69,7 @@ right_attachment_motor = Motor(Port.B, Direction.CLOCKWISE,  [12, 20])
 eyes = AndySensor(Port.C)
 color_sensor = ColorSensor(Port.F)
 
-my_colors = (Color.GREEN, Color.MAGENTA, Color.BROWN, Color.RED, Color.NONE)
+my_colors = (Color.GREEN, Color.MAGENTA, Color.BROWN, Color.RED, Color.BLUE, Color.YELLOW, Color.LIGHT_BLUE, Color.WHITE, Color.NONE)
 color_sensor.detectable_colors(my_colors)
 
 MissionControl(MyMissions).use_robot(

@@ -78,6 +78,10 @@ class MissionControl():
         while True:
             self.robot.reset()
             color = self.color_sensor.color()
+            hsv = self.color_sensor.hsv()
+            if hsv.h==0 and hsv.s==0 and hsv.v==0:
+                wait(100)
+                continue
             print(self.color_sensor.hsv())
             if color == Color.GREEN:
                 print("Green key card detected - Mission 0")
@@ -91,16 +95,16 @@ class MissionControl():
                 print("Light Blue key card detected - Mission 2")
                 self.missions[2].run(self.robot, self.left_attachment_motor, self.right_attachment_motor, self.eyes, self.color_sensor)
            
-            elif color == Color.GRAY:
-                print("Gray key card detected - Mission 2")
+            elif color == Color.WHITE:
+                print("White key card detected - Mission 3")
                 self.missions[3].run(self.robot, self.left_attachment_motor, self.right_attachment_motor, self.eyes, self.color_sensor)
            
             elif color == Color.MAGENTA:
-                print("Magenta key card detected - Mission 2")
+                print("Magenta key card detected - Mission 4")
                 self.missions[4].run(self.robot, self.left_attachment_motor, self.right_attachment_motor, self.eyes, self.color_sensor)
 
-            elif color == Color.BLACK:
-                print("Black key card detected - Mission 2")
+            elif color == Color.YELLOW:
+                print("Yellow key card detected - Mission 5")
                 self.missions[5].run(self.robot, self.left_attachment_motor, self.right_attachment_motor, self.eyes, self.color_sensor)
             self.robot.reset()
             wait(100)

@@ -14,17 +14,18 @@ from pybricks.tools import wait, StopWatch
 #sensor = ColorSensor(Port.F)
 
 
-Color.GREEN = Color(h=150, s=91, v=21)
+Color.GREEN = Color(h=152, s=71, v=56)
 Color.MAGENTA = Color(h=348, s=96, v=40)
 Color.BROWN = Color(h=17, s=78, v=15)
 Color.RED = Color(h=359, s=97, v=39)
 Color.BLUE = Color(h=219, s=99, v=62)
 Color.LIGHT_BLUE = Color(h=195, s=89, v=64)
-Color.BLACK = Color(h=180, s=75, v=0)
-Color.GRAY = Color(h=200, s=60, v=4)
+Color.YELLOW = Color(h=47, s=61, v=100)
+Color.WHITE = Color(h=80, s=1, v=99)
+#Color.NONE = Color(h=0, s=0, v=0)
 
 # Put your colors in a list or tuple.
-my_colors = (Color.GREEN, Color.MAGENTA, Color.BROWN, Color.RED, Color.NONE)
+#my_colors = (Color.GREEN, Color.MAGENTA, Color.BROWN, Color.RED, Color.BLUE, Color.LIGHT_BLUE, Color.Yellow, Color.WHITE, Color.NONE)
 
 # Save your colors.
 #sensor.detectable_colors(my_colors)

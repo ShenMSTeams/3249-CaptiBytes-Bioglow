@@ -3,7 +3,7 @@ from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
 from distance_sensor import AndySensor
 
 
-def MissionFive(robot:DriveBase, left_attachment_motor, right_attachment_motor, eyes: AndySensor):
+def MissionFive(robot:DriveBase, left_attachment_motor, right_attachment_motor, eyes: AndySensor, color_sensor:ColorSensor):
     print("Mission Five")
     #reaching roots
     robot.reset()
